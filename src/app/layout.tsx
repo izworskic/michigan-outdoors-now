@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     description: "Find and compare Michigan outdoor trips with drive time, current conditions, trail access and source-backed confidence.",
   },
   robots: allowIndexing
-    ? { index: true, follow: true }
+    ? { index: true, follow: true, "max-image-preview": "large" }
     : { index: false, follow: false, nocache: true },
   category: "travel",
 };
