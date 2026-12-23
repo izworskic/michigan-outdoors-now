@@ -1,7 +1,10 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { OutdoorIntentHub } from "../components/outdoor-intent-hub";
 import { OpportunityPulse } from "../components/opportunity-pulse";
 import { jsonLd, personSchema, siteUrl } from "../lib/site";
+
+const plannerImage = `${siteUrl}/opengraph-image`;
 
 export const metadata: Metadata = {
   title: "What Should I Do Outside in Michigan Today? | Michigan Outdoors Now",
@@ -9,12 +12,14 @@ export const metadata: Metadata = {
     "Tell us where you are starting and how far you will travel, or describe the kind of outdoor day you want in plain English. Discover Michigan places, live conditions, trails, water access, and practical trip ideas.",
   alternates: { canonical: "/" },
   openGraph: {
+    type: "website",
     title: "Michigan Outdoors Now — Find the right outdoor plan",
     description:
       "Starting point, maximum drive, where to go, when to go, why it works, and what could spoil the plan.",
     url: "/",
   },
   twitter: {
+    card: "summary_large_image",
     title: "Michigan Outdoors Now — Find the right outdoor plan",
     description:
       "Starting point, maximum drive, where to go, when to go, why it works, and what could spoil the plan.",
@@ -26,6 +31,11 @@ export default function Home() {
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebPage", "@id": `${siteUrl}/#webpage`, url: siteUrl,
+        mainEntity: { "@id": `${siteUrl}/#outdoor-planner` },
+        primaryImageOfPage: { "@type": "ImageObject", url: plannerImage, width: 1200, height: 630 },
+      },
       {
         "@type": "WebApplication",
         "@id": `${siteUrl}/#outdoor-planner`,
@@ -81,6 +91,11 @@ export default function Home() {
     <>
       <OutdoorIntentHub />
       <OpportunityPulse />
+      <figure style={{maxWidth:480, width:"92%", margin:"2rem auto", fontSize:"0.9rem", lineHeight:1.5}}>
+        <Image unoptimized src={plannerImage} width={1200} height={630} loading="lazy" decoding="async"
+          style={{display:"block", width:"100%", height:"auto", borderRadius:8, marginBottom:8}} alt="Michigan Outdoors Now, day trip planner by Chris Izworski" />
+        <figcaption>Michigan Outdoors Now, a day trip planner by Chris Izworski.</figcaption>
+      </figure>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
     </>
   );
