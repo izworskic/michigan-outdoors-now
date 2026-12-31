@@ -28,6 +28,11 @@ assert.ok(homePath, "built homepage HTML was not found");
 const home = await readFile(homePath, "utf8");
 assert.match(home, /Michigan Outdoors Now/);
 assert.match(home, /Chris Izworski/);
+assert.match(
+  home,
+  /<title>What Should I Do Outside in Michigan Today\? \| Michigan Outdoors Now \| Chris Izworski<\/title>/,
+  "the home page title names its maker after the written title",
+);
 assert.match(home, /noindex/);
 assert.match(home, /application\/ld\+json/);
 assert.match(home, /<h1>Plan a day outside<\/h1>/);
