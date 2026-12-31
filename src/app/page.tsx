@@ -7,23 +7,22 @@ import { jsonLd, personSchema, siteUrl } from "../lib/site";
 const plannerImage = `${siteUrl}/opengraph-image`;
 
 export const metadata: Metadata = {
-  // The document title names its maker after the written title. Social titles below stay as written.
   title: "What Should I Do Outside in Michigan Today? | Michigan Outdoors Now | Chris Izworski",
   description:
-    "Tell us where you are starting and how far you will travel, or describe the kind of outdoor day you want in plain English. Discover Michigan places, live conditions, trails, water access, and practical trip ideas.",
+    "Find a Michigan day trip by starting town, drive time and activity. Compare trail access, water access and current conditions. By Chris Izworski.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    title: "Michigan Outdoors Now — Find the right outdoor plan",
+    title: "Michigan Outdoors Now — Find the right outdoor plan | Chris Izworski",
     description:
-      "Starting point, maximum drive, where to go, when to go, why it works, and what could spoil the plan.",
+      "Starting point, maximum drive, where to go, when to go, why it works, and what could spoil the plan. By Chris Izworski.",
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Michigan Outdoors Now — Find the right outdoor plan",
+    title: "Michigan Outdoors Now — Find the right outdoor plan | Chris Izworski",
     description:
-      "Starting point, maximum drive, where to go, when to go, why it works, and what could spoil the plan.",
+      "Starting point, maximum drive, where to go, when to go, why it works, and what could spoil the plan. By Chris Izworski.",
   },
 };
 
