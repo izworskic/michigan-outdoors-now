@@ -1,3 +1,4 @@
+import { plannerMetadata } from "@/lib/planner-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -25,7 +26,7 @@ export async function generateMetadata({
   if (!page) return {};
 
   const canonical = `/hiking/${page.slug}`;
-  return {
+  return plannerMetadata({
     title: { absolute: page.title },
     description: page.description,
     alternates: { canonical },
@@ -43,7 +44,7 @@ export async function generateMetadata({
       url: canonical,
       siteName: "Michigan Outdoors Now",
     },
-  };
+  });
 }
 
 export default async function TrailIntentPage({

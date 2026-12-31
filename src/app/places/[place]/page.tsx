@@ -1,3 +1,4 @@
+import { plannerMetadata } from "@/lib/planner-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -32,13 +33,13 @@ export async function generateMetadata({ params }: { params: Promise<{ place: st
 
   const title = `${destination.name} Day-Trip Planner`;
   const description = `Plan a Michigan day at ${destination.name} near ${destination.area}. Check activities, broad weather signals, practical fit, access context, maps, nearby alternatives, and the official source.`;
-  return {
+  return plannerMetadata({
     title,
     description,
     alternates: { canonical: `/places/${destination.id}` },
     openGraph: { title, description, url: `/places/${destination.id}` },
     twitter: { title, description },
-  };
+  });
 }
 
 export default async function PlacePage({ params }: { params: Promise<{ place: string }> }) {

@@ -1,3 +1,4 @@
+import { plannerMetadata } from "@/lib/planner-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -35,7 +36,7 @@ export async function generateMetadata({
   const description = landing.intent.description(landing.origin);
   const canonical = `/from/${landing.origin.slug}/${landing.intent.slug}`;
 
-  return {
+  return plannerMetadata({
     title: { absolute: title },
     description,
     alternates: { canonical },
@@ -53,7 +54,7 @@ export async function generateMetadata({
       title,
       description,
     },
-  };
+  });
 }
 
 export default async function LocationIntentPage({

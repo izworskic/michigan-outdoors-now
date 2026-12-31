@@ -1,13 +1,14 @@
+import { plannerMetadata } from "@/lib/planner-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { destinationCount } from "../../data/destinations";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = plannerMetadata({
   title: "How the Michigan Outdoor Planner Works",
   description:
     "See how Michigan Outdoors Now uses a real destination map, curated places, rough drive estimates, weather, wind, and air quality, plus its privacy and safety limits.",
   alternates: { canonical: "/how-it-works" },
-};
+});
 
 export default function HowItWorksPage() {
   return (

@@ -1,3 +1,4 @@
+import { plannerMetadata } from "@/lib/planner-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -26,12 +27,12 @@ export async function generateMetadata({
 
   const title = `Michigan Day Trips from ${origin.name}`;
   const description = `Plan Michigan outdoor day trips from ${origin.name}. Compare hiking, fishing, paddling, beaches, birds, scenery, and current conditions inside your drive window.`;
-  return {
+  return plannerMetadata({
     title,
     description,
     alternates: { canonical: `/from/${origin.slug}` },
     openGraph: { title, description, url: `/from/${origin.slug}` },
-  };
+  });
 }
 
 export default async function OriginPage({ params }: { params: Promise<{ origin: string }> }) {
