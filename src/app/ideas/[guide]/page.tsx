@@ -1,3 +1,4 @@
+import { plannerMetadata } from "@/lib/planner-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -20,13 +21,13 @@ export async function generateMetadata({ params }: { params: Promise<{ guide: st
   const guide = guidesBySlug.get(slug);
   if (!guide) return {};
 
-  return {
+  return plannerMetadata({
     title: guide.title,
     description: guide.description,
     alternates: { canonical: `/ideas/${guide.slug}` },
     openGraph: { title: guide.title, description: guide.description, url: `/ideas/${guide.slug}` },
     twitter: { title: guide.title, description: guide.description },
-  };
+  });
 }
 
 export default async function GuidePage({ params }: { params: Promise<{ guide: string }> }) {

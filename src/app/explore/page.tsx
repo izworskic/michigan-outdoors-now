@@ -1,10 +1,11 @@
+import { plannerMetadata } from "@/lib/planner-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DestinationExplorer } from "../../components/destination-explorer";
 import { destinations } from "../../data/destinations";
 import { jsonLd, personSchema, siteUrl } from "../../lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = plannerMetadata({
   title: "Michigan Outdoor Map: Trails, Parks and Places to Explore",
   description:
     "Explore Michigan with official DNR trail geometry, temporary closures and reroutes, plus places with deeper trip-planning detail.",
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     description:
       "Explore Michigan DNR trails, access changes and decision-ready outdoor places.",
   },
-};
+});
 
 export default function ExplorePage() {
   const pageUrl = `${siteUrl}/explore`;

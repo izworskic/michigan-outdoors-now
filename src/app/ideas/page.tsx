@@ -1,9 +1,10 @@
+import { plannerMetadata } from "@/lib/planner-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { guides } from "../../data/guides";
 import { jsonLd, personSchema, siteUrl } from "../../lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = plannerMetadata({
   title: "Michigan Outdoor Trip Ideas and Planners",
   description:
     "Choose the kind of Michigan outdoor day you need: family, beach, hiking, birding, paddling, stargazing, freighters, dog-friendly, or lower-barrier. Then build a live-condition-aware plan.",
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     description: "Start with your real-life situation, then compare practical Michigan outdoor plans.",
     url: "/ideas",
   },
-};
+});
 
 export default function IdeasPage() {
   const structuredData = {
