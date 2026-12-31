@@ -7,7 +7,8 @@ import { jsonLd, personSchema, siteUrl } from "../lib/site";
 const plannerImage = `${siteUrl}/opengraph-image`;
 
 export const metadata: Metadata = {
-  title: "What Should I Do Outside in Michigan Today? | Michigan Outdoors Now",
+  // The document title names its maker after the written title. Social titles below stay as written.
+  title: "What Should I Do Outside in Michigan Today? | Michigan Outdoors Now | Chris Izworski",
   description:
     "Tell us where you are starting and how far you will travel, or describe the kind of outdoor day you want in plain English. Discover Michigan places, live conditions, trails, water access, and practical trip ideas.",
   alternates: { canonical: "/" },
