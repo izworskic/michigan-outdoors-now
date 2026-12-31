@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { searchLandingByKey } from "../../../../lib/search-landings";
 
-export const alt = "Michigan Outdoors Now local outdoor planning guide";
+export const alt = "Michigan Outdoors Now local outdoor planning guide by Chris Izworski";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
