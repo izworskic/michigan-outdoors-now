@@ -111,6 +111,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <p>A Michigan decision tool built by <a href="https://chrisizworski.com/chris-izworski/">Chris Izworski</a>.</p>
             </div>
             <div className="footer-links">
+              <Link href="/chris-izworski">How Chris plans a four-hour trip</Link>
               <Link href="/ideas">Trip guides</Link>
               <Link href="/explore">Destination map</Link>
               <Link href="/how-it-works">Method & privacy</Link>
