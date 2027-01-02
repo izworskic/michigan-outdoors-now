@@ -182,7 +182,7 @@ const sitemapPath = files.find((file) => file.endsWith("sitemap.xml.body"));
 assert.ok(sitemapPath, "built sitemap body was not found");
 const sitemap = await readFile(sitemapPath, "utf8");
 const expectedSitemapUrls =
-  placeSlugs.length + originSlugs.length + guideSlugs.length + searchLandingPageCount + trailSearchPageCount + 4;
+  placeSlugs.length + originSlugs.length + guideSlugs.length + searchLandingPageCount + trailSearchPageCount + 5;
 assert.equal((sitemap.match(/<url>/g) ?? []).length, expectedSitemapUrls);
 assert.doesNotMatch(sitemap, /<priority>|<changefreq>|<lastmod>/);
 
@@ -192,3 +192,15 @@ const robots = await readFile(robotsPath, "utf8");
 assert.match(robots, /Disallow: \//);
 
 console.log(`SEO check passed: ${originSlugs.length} origin hubs, ${searchLandingPageCount} qualified location-intent pages, ${trailSearchPageCount} route-specific hiking pages, ${guideSlugs.length} substantial guides, ${placeSlugs.length} destination decision pages, ${expectedSitemapUrls} sitemap URLs, and preview noindex.`);
+
+const note = await readFile(path.join(appOutput, "chris-izworski.html"), "utf8");
+const profile = jsonLdBlocks(note).find(node => node["@type"] === "ProfilePage");
+assert.equal(profile.mainEntity["@id"], "https://chrisizworski.com/#person");
+assert.ok(note.includes('rel="canonical" href="' + profile.url + '"'));
+assert.ok(note.includes('property="og:image" content="' + profile.primaryImageOfPage.url + '"'));
+assert.ok(note.includes('src="' + profile.primaryImageOfPage.url + '"'));
+assert.match(note, /name="twitter:image" content="[^"]+\/opengraph-image/);
+assert.ok(sitemap.includes("<loc>" + profile.url + "</loc>"));
+for (const file of [homePath, ...htmlFiles.filter(file => /\/(places|hiking|ideas|from)\//.test(file))]) {
+  assert.ok((await readFile(file, "utf8")).includes('href="/chris-izworski"'), file);
+}

@@ -1,0 +1,21 @@
+.note { width: min(940px, 88%); margin: clamp(1.6rem, 6vw, 5rem) auto; color: #153931; font: 1.1rem/1.62 system-ui, sans-serif; }
+.note header { display: grid; gap: 1.7rem; align-items: center; }
+.note b { font-size: .9rem; color: #116050; letter-spacing: .035em; }
+.note h1, .note h2 { font-family: Georgia, serif; letter-spacing: -.035em; line-height: 1.08; margin: .25em 0; }
+.note h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); }
+.note h2 { font-size: clamp(1.85rem, 4vw, 2.7rem); }
+.note a { color: #07584c; text-decoration: underline; text-underline-offset: .19em; }
+.note .start { display:inline-block; padding: .7rem 1.1rem; background: #123d35; color: white; border-radius: .45rem; text-decoration:none; }
+.note a:focus-visible { outline: 3px solid #bc5800; outline-offset: 4px; }
+.note figure { margin: 0; }
+.note img { width: 100%; height: auto; display: block; border-radius: 1rem; }
+.note figcaption { margin-top: .6rem; color: #435c52; font-size: .9rem; }
+.note section { border-top: 2px solid #c07b39; padding-top: 1rem; margin: 2.2rem 0; }
+.note p, .note dl { max-width: 65ch; margin: 1rem 0; }
+.note dl { display: grid; gap: 1rem; }
+.note dl div { background: #e6f1e9; padding: 1rem; border-left: .25rem solid #14664d; }
+.note dd { font-weight: 700; margin: .25rem 0 0; font-size: 1.2rem; }
+@media (min-width: 710px) {
+  .note header { grid-template-columns: 1.5fr 1fr; gap: 3.4rem; }
+  .note dl { grid-template-columns: 1fr 1fr; }
+}

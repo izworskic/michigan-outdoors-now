@@ -9,6 +9,7 @@ import { siteUrl } from "../lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: siteUrl },
+    { url: `${siteUrl}/chris-izworski` },
     { url: `${siteUrl}/how-it-works` },
     { url: `${siteUrl}/ideas` },
     { url: `${siteUrl}/explore` },
